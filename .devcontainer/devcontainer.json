@@ -1,0 +1,18 @@
+{
+  "name": "ibkr-mcp",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12",
+  "remoteEnv": {
+    "IBKR_HOST": "host.docker.internal",
+    "IBKR_PORT": "4002",
+    "IBKR_CLIENT_ID": "11",
+    "IBKR_TRADING_ENABLED": "true"
+  },
+  "runArgs": [
+    "--name=ibkr-mcp-dev",
+    "--add-host=host.docker.internal:host-gateway"
+  ],
+  "postCreateCommand": "pip install -e '.[dev]'",
+  "mounts": [
+    "type=volume,source=ibkr-mcp-pip-cache,target=/home/vscode/.cache/pip"
+  ]
+}
